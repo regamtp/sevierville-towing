@@ -294,7 +294,7 @@
     margin-top:0;background:var(--birch);border:1px solid var(--line);
     border-radius:var(--radius);box-shadow:0 18px 40px rgba(20,48,42,.18);
     padding:18px;gap:22px;
-    grid-template-columns:repeat(3,180px);
+    grid-template-columns:repeat(3,minmax(180px,210px));
     z-index:120;
   }
   @media (hover:hover) and (pointer:fine){
@@ -314,9 +314,17 @@
   .dropdown-col a{font-size:.86rem;text-decoration:none;border-bottom:none;display:block;}
   .dropdown-col a:hover{color:var(--beacon-deep);}
   .dropdown-all{
-    grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;
+    display:block;grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;
     font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:var(--beacon-deep);
     text-decoration:none;
+  }
+  @media (max-width:760px){
+    .dropdown-panel{
+      left:0;transform:none;
+      grid-template-columns:1fr;
+      width:min(92vw,340px);
+      max-height:70vh;overflow:auto;
+    }
   }
 
   /* ---------- hero ---------- */
@@ -490,11 +498,12 @@
     <a class="brand" href="/"><img class="brand-logo" src="/assets/brand/sevierville-badge-160.webp" srcset="/assets/brand/sevierville-badge-160.webp 160w, /assets/brand/sevierville-badge-320.webp 320w" sizes="(max-width: 680px) 96px, 136px" alt="Sevierville Towing" width="136" height="136"></a>
     <nav class="main-nav" aria-label="Primary">
       <div class="has-dropdown">
-        <a class="nav-trigger" href="/service-areas/">Services <span class="caret">&#9662;</span></a>
+        <a class="nav-trigger" href="/services/">Services <span class="caret">&#9662;</span></a>
         <div class="dropdown-panel">
-          <div class="dropdown-col"><h4>Emergency</h4><ul><li><a href="/emergency-24-hour-towing">Emergency Towing</a></li></ul></div>
-          <div class="dropdown-col"><h4>Recovery &amp; Heavy-Duty</h4><ul><li><a href="/accident-towing">Accident Towing</a></li><li><a href="/mountain-recovery">Mountain Towing</a></li><li><a href="/camper-recovery">Camper &amp; RV Towing</a></li><li><a href="/long-distance-towing">Long-Distance Towing</a></li><li><a href="/private-property-towing">Private Property Towing</a></li></ul></div>
-          <div class="dropdown-col"><h4>Roadside Assistance</h4><ul><li><a href="/lockout-service">Vehicle Lockout</a></li><li><a href="/jump-start-service">Jump Start</a></li><li><a href="/fuel-delivery">Gas Delivery</a></li><li><a href="/flat-tire-change">Flat Tire Change</a></li></ul></div>
+          <div class="dropdown-col"><h4>Emergency</h4><ul><li><a href="/emergency-24-hour-towing">Emergency Towing</a></li><li><a href="/interstate-breakdown">Interstate Breakdown</a></li><li><a href="/accident-towing">Accident Towing</a></li></ul></div>
+          <div class="dropdown-col"><h4>Recovery &amp; Heavy-Duty</h4><ul><li><a href="/mountain-recovery">Mountain Towing</a></li><li><a href="/camper-recovery">Camper &amp; RV Towing</a></li><li><a href="/flatbed-towing">Flatbed Towing</a></li><li><a href="/heavy-duty-towing">Heavy-Duty Towing</a></li><li><a href="/long-distance-towing">Long-Distance Towing</a></li><li><a href="/private-property-towing">Private Property Towing</a></li><li><a href="/junk-car-removal">Junk Car Removal</a></li></ul></div>
+          <div class="dropdown-col"><h4>Roadside &amp; Guides</h4><ul><li><a href="/roadside-assistance">Roadside Assistance</a></li><li><a href="/lockout-service">Vehicle Lockout</a></li><li><a href="/jump-start-service">Jump Start</a></li><li><a href="/fuel-delivery">Gas Delivery</a></li><li><a href="/flat-tire-change">Flat Tire Change</a></li><li><a href="/impound-guide">Impound Guide</a></li><li><a href="/tennessee-towing-rights">Tennessee Towing Rights</a></li><li><a href="/towing-cost-guide">Towing Cost Guide</a></li></ul></div>
+          <a class="dropdown-all" href="/services/">All services</a>
         </div>
       </div>
       <div class="has-dropdown">
@@ -674,6 +683,29 @@
       });
     })(forms[i]);
   }
+})();
+</script>
+<script>
+(function(){
+  var drops = document.querySelectorAll('.has-dropdown');
+  for (var i = 0; i < drops.length; i++) {
+    (function(drop){
+      var trigger = drop.querySelector('.nav-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function(event){
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        if (!drop.classList.contains('open')) {
+          event.preventDefault();
+          for (var j = 0; j < drops.length; j++) drops[j].classList.remove('open');
+          drop.classList.add('open');
+        }
+      });
+    })(drops[i]);
+  }
+  document.addEventListener('click', function(event){
+    if (!event.target.closest || event.target.closest('.has-dropdown')) return;
+    for (var i = 0; i < drops.length; i++) drops[i].classList.remove('open');
+  });
 })();
 </script>
 </body>

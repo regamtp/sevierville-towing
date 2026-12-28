@@ -100,3 +100,22 @@
   Cache-Control: public, max-age=0, must-revalidate
 /service-areas/alder-branch
   Cache-Control: public, max-age=0, must-revalidate
+
+/services/
+  Cache-Control: public, max-age=0, must-revalidate
+/flatbed-towing
+  Cache-Control: public, max-age=0, must-revalidate
+/heavy-duty-towing
+  Cache-Control: public, max-age=0, must-revalidate
+/roadside-assistance
+  Cache-Control: public, max-age=0, must-revalidate
+/junk-car-removal
+  Cache-Control: public, max-age=0, must-revalidate
+/interstate-breakdown
+  Cache-Control: public, max-age=0, must-revalidate
+/towing-cost-guide
+  Cache-Control: public, max-age=0, must-revalidate
+/impound-guide
+  Cache-Control: public, max-age=0, must-revalidate
+/tennessee-towing-rights
+  Cache-Control: public, max-age=0, must-revalidate
